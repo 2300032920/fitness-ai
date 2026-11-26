@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block body %}<div class="container"><div class="panel" style="max-width:640px;margin:auto"><h2>Log today's progress</h2>
+<form method="post" class="row g-3 mt-1">
+<div class="col-md-6"><label>Date</label><input type="date" class="form-control" name="date" value="{{today}}" required></div>
+<div class="col-md-6"><label>Weight (kg)</label><input type="number" step="0.1" class="form-control" name="weight" required></div>
+<div class="col-md-6"><label>Calories consumed</label><input type="number" class="form-control" name="calories" required></div>
+<div class="col-md-6"><label>Exercise minutes</label><input type="number" class="form-control" name="minutes" value="0"></div>
+<div class="col-md-6"><label>How did the workout feel?</label><select class="form-select" name="feedback"><option>Just right</option><option>Too hard</option><option>Too easy</option></select></div>
+<div class="col-md-6 d-flex align-items-end"><div class="form-check"><input class="form-check-input" type="checkbox" name="done" id="d" checked><label for="d" class="form-check-label">Workout completed</label></div></div>
+<div class="col-12"><button class="btn btn-navy">Save entry</button></div></form></div></div>{% endblock %}

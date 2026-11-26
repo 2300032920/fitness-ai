@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block body %}
+<section class="hero"><div class="container"><h1>A fitness plan built around you.</h1>
+<p>Share your health details and goals. VitalPath analyses them, prepares your workouts, meals, calorie and water targets, and adjusts the plan as you progress.</p>
+<a href="/register" class="btn btn-outline-light rounded-1 me-2">Create account</a><a href="/login" class="btn btn-outline-gold">Sign in</a></div></section>
+<div class="container mt-5"><div class="row g-4">
+{% for t,d in [("Personal analysis","BMI and lifestyle are analysed by a machine-learning model."),("Tailored plans","Weekly workouts, meals, calories and hydration for your goal."),("Progress tracking","Daily logs shown as clear charts."),("Adaptive updates","Plans change with your results and feedback.")] %}
+<div class="col-md-3"><div class="panel gold h-100"><h4>{{t}}</h4><p class="muted mb-0">{{d}}</p></div></div>{% endfor %}</div></div>{% endblock %}

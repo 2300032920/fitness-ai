@@ -1,0 +1,11 @@
+{
+  "held_out_records": 500,
+  "accuracy": 1.0,
+  "precision_macro": 1.0,
+  "precision_weighted": 1.0,
+  "recall_macro": 1.0,
+  "f1_macro": 1.0,
+  "cv5_accuracy_mean": 1.0,
+  "cv5_accuracy_std": 0.0,
+  "errors": 0
+}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block body %}<div class="container">
+{% set t = rec.week[rec.today] %}
+<h2>Your exercises</h2><p class="muted">Plan: {{rec.plan}}. Sets are matched to your lifestyle level. Warm up for 5 minutes first and stretch afterwards.</p>
+<div class="panel gold"><h3>Today, {{t.day}}: {{t.title}}</h3><p class="muted">{{t.tip}}</p>
+<table><tr><th>Exercise</th><th>Sets</th><th>Reps or time</th></tr>
+{% for e in t.exercises %}<tr><td>{{e.name}}</td><td>{{e.sets}}</td><td>{{e.amount}}</td></tr>{% endfor %}</table>
+<a href="/log" class="btn btn-navy mt-3">Log this workout</a></div>
+<h4 class="mt-4">Full week</h4>
+<div class="accordion mb-4" id="week">{% for w in rec.week %}
+<div class="accordion-item rounded-0"><h2 class="accordion-header"><button class="accordion-button {{'' if loop.index0 == rec.today else 'collapsed'}}" data-bs-toggle="collapse" data-bs-target="#d{{loop.index0}}">{{w.day}}: {{w.title}}</button></h2>
+<div id="d{{loop.index0}}" class="accordion-collapse collapse {{'show' if loop.index0 == rec.today else ''}}" data-bs-parent="#week"><div class="accordion-body">
+<p class="muted">{{w.tip}}</p><ul class="clean mb-0">{% for e in w.exercises %}<li>{{e.name}}: {{e.sets}} x {{e.amount}}{% if e.sets == 1 %} (single session){% endif %}</li>{% endfor %}</ul></div></div></div>{% endfor %}</div></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>{% endblock %}

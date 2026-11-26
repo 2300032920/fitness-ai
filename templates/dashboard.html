@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block body %}<div class="container">
+<h2>Welcome, {{u.name}}</h2>
+<div class="row g-3 mb-2">
+{% for l,v in [("BMI", rec.bmi ~ " (" ~ rec.cat ~ ")"),("Daily calories", rec.calories ~ " kcal"),("Water goal", rec.water ~ " L"),("Workout plan", rec.plan)] %}
+<div class="col-md-3"><div class="panel gold mb-0"><span class="muted">{{l}}</span><p class="stat">{{v}}</p></div></div>{% endfor %}</div>
+<div class="row mt-3"><div class="col-lg-6"><div class="panel"><h4>Weekly workout plan</h4><ul class="clean">{% for w in rec.workouts %}<li>{{w}}</li>{% endfor %}</ul><a href="/workout" class="btn btn-navy btn-sm mt-2">View today's exercises</a></div>
+<div class="panel"><h4>Diet suggestions ({{u.goal}})</h4><ul class="clean">{% for w in rec.diet %}<li>{{w}}</li>{% endfor %}</ul></div></div>
+<div class="col-lg-6"><div class="panel gold"><h4>Plan updates</h4><ul class="clean mb-0">{% for n in rec.notes %}<li>{{n}}</li>{% endfor %}</ul></div>
+<div class="panel"><h4>Wellness tips</h4><ul class="clean mb-0">{% for t in rec.tips %}<li>{{t}}</li>{% endfor %}</ul></div>
+<div class="panel"><h4>Weight trend</h4><img class="chart" src="/chart/weight.png"></div></div></div>
+<div class="panel"><h4>Recent entries</h4>{% if logs %}<table><tr><th>Date</th><th>Weight</th><th>Calories</th><th>Minutes</th><th>Workout</th></tr>
+{% for l in logs %}<tr><td>{{l.date}}</td><td>{{l.weight}} kg</td><td>{{l.calories|int}}</td><td>{{l.minutes}}</td><td>{{"Done" if l.workout_done else "Missed"}}</td></tr>{% endfor %}</table>
+{% else %}<p class="muted">No entries yet. <a href="/log">Log your first day</a> to see progress here.</p>{% endif %}</div></div>{% endblock %}

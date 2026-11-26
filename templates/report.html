@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block body %}<div class="container"><h2>Performance report</h2>
+{% if not r %}<div class="panel"><p class="muted mb-0">No data yet. <a href="/log">Log your progress</a> to generate a report.</p></div>{% else %}
+<div class="panel gold"><table>
+<tr><th>Entries logged</th><td>{{r.entries}}</td><th>Workouts completed</th><td>{{r.done}} ({{r.adherence}}%)</td></tr>
+<tr><th>Starting weight</th><td>{{r.first}} kg</td><th>Latest weight</th><td>{{r.latest}} kg ({{"%+.1f"|format(r.change)}} kg)</td></tr>
+<tr><th>Average calories</th><td>{{r.avg_cal}} kcal</td><th>Target calories</th><td>{{r.target}} kcal</td></tr>
+<tr><th>Total exercise</th><td>{{r.minutes}} min</td><th>Goal</th><td>{{u.goal}}</td></tr></table></div>
+<div class="panel"><h4>Insights</h4><ul class="clean mb-0">{% for i in r.insights %}<li>{{i}}</li>{% endfor %}</ul></div>
+<div class="row"><div class="col-md-4"><img class="chart mb-3" src="/chart/weight.png"></div><div class="col-md-4"><img class="chart mb-3" src="/chart/calories.png"></div><div class="col-md-4"><img class="chart mb-3" src="/chart/minutes.png"></div></div>{% endif %}</div>{% endblock %}

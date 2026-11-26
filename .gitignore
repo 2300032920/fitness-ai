@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+fitness.db
+.venv/
+.env
